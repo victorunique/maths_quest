@@ -122,8 +122,14 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: var(--space-md);
+  padding: var(--space-sm);
   box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  #root {
+    padding: var(--space-md);
+  }
 }
 
 /* 44x44 CSS Pixels Touch Targets standard */

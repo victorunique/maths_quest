@@ -186,7 +186,7 @@ export const StageSelectionPage: React.FC = () => {
                 type="number"
                 value={minVal}
                 onChange={(e) => setMinVal(parseInt(e.target.value) || 0)}
-                className="px-4 py-2 bg-app-bg border border-gray-200 rounded-full font-bold text-sm text-app-text focus:outline-none"
+                className="w-full px-4 py-2 bg-app-bg border border-gray-200 rounded-full font-bold text-sm text-app-text focus:outline-none"
               />
             </div>
             <div className="flex-1 flex flex-col gap-1 text-left">
@@ -197,7 +197,7 @@ export const StageSelectionPage: React.FC = () => {
                 type="number"
                 value={maxVal}
                 onChange={(e) => setMaxVal(parseInt(e.target.value) || 0)}
-                className="px-4 py-2 bg-app-bg border border-gray-200 rounded-full font-bold text-sm text-app-text focus:outline-none"
+                className="w-full px-4 py-2 bg-app-bg border border-gray-200 rounded-full font-bold text-sm text-app-text focus:outline-none"
               />
             </div>
           </div>
