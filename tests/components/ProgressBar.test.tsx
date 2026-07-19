@@ -27,4 +27,18 @@ describe('ProgressBar Component Styles (TDD)', () => {
       expect(classList).toContain('min-h-0');
     });
   });
+
+  it('should render the progress bar container with flex-wrap and justify-center responsive classes', () => {
+    const { container } = render(
+      <ProgressBar
+        total={5}
+        currentIndex={0}
+        userAnswers={{}}
+        correctAnswersMap={{}}
+      />
+    );
+    const containerDiv = container.firstChild as HTMLElement;
+    expect(containerDiv.className).toContain('flex-wrap');
+    expect(containerDiv.className).toContain('justify-center');
+  });
 });

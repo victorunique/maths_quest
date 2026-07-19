@@ -177,7 +177,7 @@ export const StageSelectionPage: React.FC = () => {
           </div>
 
           {/* Operand bounds range inputs */}
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex-1 flex flex-col gap-1 text-left">
               <label className="text-xs font-black text-app-text-muted uppercase">
                 Min Value

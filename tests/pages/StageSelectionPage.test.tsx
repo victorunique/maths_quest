@@ -44,4 +44,33 @@ describe('StageSelectionPage Custom Mode inputs (TDD)', () => {
     expect(Array.from(minInput.classList)).toContain('w-full');
     expect(Array.from(maxInput.classList)).toContain('w-full');
   });
+
+  it('should render Min Value and Max Value container with responsive flex-col and sm:flex-row classes', () => {
+    render(
+      <SettingsProvider>
+        <ProfileProvider>
+          <GameplayProvider>
+            <HashRouter>
+              <StageSelectionPage />
+            </HashRouter>
+          </GameplayProvider>
+        </ProfileProvider>
+      </SettingsProvider>
+    );
+
+    // Click on the Custom Mode stage card
+    const customCard = screen.getByRole('button', { name: /Custom Mode/i });
+    act(() => {
+      customCard.click();
+    });
+
+    const inputs = screen.getAllByRole('spinbutton');
+    const minInput = inputs[0];
+    const parentContainer = minInput.parentElement?.parentElement;
+    expect(parentContainer).not.toBeNull();
+    
+    const classList = Array.from(parentContainer!.classList);
+    expect(classList).toContain('flex-col');
+    expect(classList).toContain('sm:flex-row');
+  });
 });

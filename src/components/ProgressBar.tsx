@@ -18,7 +18,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   disabled = false
 }) => {
   return (
-    <div className="flex justify-between items-center w-full gap-1 sm:gap-2 my-4 px-1 select-none">
+    <div className="flex flex-wrap justify-center items-center w-full gap-1 sm:gap-2 my-4 px-1 select-none">
       {Array.from({ length: total }).map((_, idx) => {
         const isCurrent = idx === currentIndex;
         const answer = userAnswers[idx];
