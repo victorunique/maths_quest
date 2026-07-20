@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useRef } from 'react';
+import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
 import type { Equation, Stage, CustomModeConstraints, WrongQuestion, GameplayContextType, ArithmeticQuestion } from '../types';
 import { generateEquation } from '../math/engine/generator';
 import { verifyAnswer } from '../math/engine/verifier';
@@ -33,6 +33,13 @@ export const GameplayProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const timerRef = useRef<any | null>(null);
   const countdownRef = useRef<any | null>(null);
   const startTimeRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (countdownRef.current) clearInterval(countdownRef.current);
+    };
+  }, []);
 
   // Helper to generate a pool of equations
   const generateEquationPool = (stage: Stage, count: number, custom?: CustomModeConstraints): Equation[] => {

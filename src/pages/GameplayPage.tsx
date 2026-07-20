@@ -240,16 +240,18 @@ export const GameplayPage: React.FC = () => {
           onClearEmptySubmit={() => setShakeTrigger(false)}
         />
 
-        {/* Bottom manual controls for Focus Mode (Skip / Prev / Submit) */}
-        {gameMode === 'focus' && (
+        {/* Bottom manual controls (Skip / Prev / Submit) */}
+        {gameMode && (
           <div className="flex gap-3 justify-center w-full max-w-[280px] sm:max-w-[340px]">
-            <button
-              onClick={previousQuestion}
-              disabled={currentIndex === 0}
-              className="flex-1 py-2 px-3 border border-gray-300 rounded-full font-bold text-xs text-app-text hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 btn-tactile"
-            >
-              ← {t('back')}
-            </button>
+            {gameMode === 'focus' && (
+              <button
+                onClick={previousQuestion}
+                disabled={currentIndex === 0}
+                className="flex-1 py-2 px-3 border border-gray-300 rounded-full font-bold text-xs text-app-text hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 btn-tactile"
+              >
+                ← {t('back')}
+              </button>
+            )}
             
             <button
               onClick={handleSubmit}
@@ -259,13 +261,15 @@ export const GameplayPage: React.FC = () => {
               {t('submit')}
             </button>
 
-            <button
-              onClick={nextQuestion}
-              disabled={currentIndex === questions.length - 1}
-              className="flex-1 py-2 px-3 border border-gray-300 rounded-full font-bold text-xs text-app-text hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 btn-tactile"
-            >
-              {t('next')} →
-            </button>
+            {gameMode === 'focus' && (
+              <button
+                onClick={nextQuestion}
+                disabled={currentIndex === questions.length - 1}
+                className="flex-1 py-2 px-3 border border-gray-300 rounded-full font-bold text-xs text-app-text hover:bg-gray-50 transition active:scale-95 disabled:opacity-50 btn-tactile"
+              >
+                {t('next')} →
+              </button>
+            )}
           </div>
         )}
 
